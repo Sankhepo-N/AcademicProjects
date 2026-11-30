@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-30T06:16:01.428990Z",
+  "_captured_run_id": "r_b37f1f99dab94baebd1f11c92a738031",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.MERGED_DATASETS has 24 observations and 10 variables.",
+    "Table WORK.TRIPSCOUNT created.",
+    "The data set WORK.TOP20TRIPS has 24 observations and 5 variables.",
+    "The data set WORK.SUMMARY_PERCENTAGES has 23 observations and 10 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
