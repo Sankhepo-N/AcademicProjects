@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_citibike_july_pipeline",
+  "source_file": "Final project code.sas",
+  "source_blob_sha": "362683a78f9830523e2724d2722571651a6baed7",
+  "source_commit": "6bfc88d4eb05b9edbf6908bec5fe1a42165165fb",
+  "notes": "Whole July 2013/2014/2015 Citi Bike pipeline (age groups, merge, top-20 trips, borough charts) from the script body unchanged; the U:\\ libname is replaced by a mock CityBike library of 10 rows per year written in autoexec.sas, and the proc import header (which reads local CSVs) is not part of the bundle."
+}

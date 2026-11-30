@@ -1,0 +1,649 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the author's CityBike library: three small July samples with the
+4             same columns as the Citi Bike trip files (2013/2014 use yyyy-mm-dd, 2015 uses m/d/yyyy). */
+5          libname CityBike '.';
+NOTE: Library CITYBIKE assigned path=..
+6
+7          data CityBike.citybike2013;
+8              infile datalines dlm='|' dsd truncover;
+9              length starttime stoptime $ 19 start_station_name $ 35 end_station_name $ 32 usertype $ 10 birth_year $ 4;
+10             input tripduration starttime $ stoptime $ start_station_name $ end_station_name $ usertype $ birth_year $ gender;
+11         datalines;
+22         ;
+23         run;
+NOTE: DATA CITYBIKE.CITYBIKE2013
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set CITYBIKE.CITYBIKE2013 has 10 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24
+25         data CityBike.citybike2014;
+26             infile datalines dlm='|' dsd truncover;
+27             length starttime stoptime $ 19 start_station_name $ 35 end_station_name $ 32 usertype $ 10 birth_year $ 4;
+28             input tripduration starttime $ stoptime $ start_station_name $ end_station_name $ usertype $ birth_year $ gender;
+29         datalines;
+40         ;
+41         run;
+NOTE: DATA CITYBIKE.CITYBIKE2014
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set CITYBIKE.CITYBIKE2014 has 10 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42
+43         data CityBike.citybike2015;
+44             infile datalines dlm='|' dsd truncover;
+45             length starttime stoptime $ 16 start_station_name $ 35 end_station_name $ 32 usertype $ 10 birth_year $ 4;
+46             input tripduration starttime $ stoptime $ start_station_name $ end_station_name $ usertype $ birth_year $ gender;
+47         datalines;
+58         ;
+59         run;
+NOTE: DATA CITYBIKE.CITYBIKE2015
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set CITYBIKE.CITYBIKE2015 has 10 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+60
+61         /*uploading datasets & transforming data*/
+62         /*2013 dataset*/
+63         data July2013;
+64             set CityBike.citybike2013; *calling dataset using library name;
+65             where birth_year ne '\N' /*and gender ne '0'*/;*excluding \N values and unknown gender;
+66             birth_year_num = input(birth_year, 4.);*converting birth year to numeric;
+67
+68             /* Calculating age */
+69             if not missing(birth_year_num) then do;
+70                 Age = year(today()) - birth_year_num;
+71             end;
+72             drop birth_year_num; *Dropping the variable birth_year_num;
+73
+74          /* creating age groups using conditional formatting*/
+75         	length AgeGroup $ 5; *specifying length of variable;
+76         	if Age le 25 then AgeGroup = '0-25';
+77         	else if Age ge 26 and Age le 35 then AgeGroup = '26-35';
+78         	else if Age ge 36 and Age le 49 then AgeGroup = '36-49';
+79         	else if Age ge 50 then AgeGroup = '50+';
+80
+81         	/* Create two new variables that represent the month and year */
+82             /* Extract date and time components from starttime */
+83             date_part_start = substr(starttime, 1, 10);
+84             time_part_start = substr(starttime, 12);
+85
+86             /* Extract date and time components from stoptime */
+87             date_part_stop = substr(stoptime, 1, 10);
+88             time_part_stop = substr(stoptime, 12);
+89
+90             /* Convert date component to SAS date value */
+91             sas_date_start = input(date_part_start, yymmdd10.);
+92             sas_date_stop = input(date_part_stop, yymmdd10.);
+93
+94             /* Extract month and year from SAS date values */
+95             Month_start = month(sas_date_start);
+96             Year_start = year(sas_date_start);
+97             Month_stop = month(sas_date_stop);
+98             Year_stop = year(sas_date_stop);
+99         run;
+NOTE: DATA WORK.JULY2013
+
+
+NOTE: There were 8 observations read from the data set CITYBIKE.CITYBIKE2013.
+      WHERE birth_year not = '\N';
+NOTE: The data set WORK.JULY2013 has 8 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+100
+101        /*listing first 5 observations of 2013 dataset*/
+102        title '2013 dataset';
+103        proc print data = July2013 (obs = 5);
+104        run;
+NOTE: PROC PRINT data=WORK.JULY2013
+
+NOTE: PROC PRINT completed: 5 observations printed, 20 variables
+105
+106        /*2014 dataset*/
+107        data July2014;
+108            set CityBike.citybike2014; /*calling 2014 data from library*/
+109            where birth_year ne '\N' /*and gender ne '0'*/;*excluding \N values and unknown gender;
+110            birth_year_num = input(birth_year, 4.);*converting birth year to numeric;
+111
+112            /* Calculating age */
+113            if not missing(birth_year_num) then do;
+114                Age = year(today()) - birth_year_num;
+115            end;
+116            drop birth_year_num; *Dropping the variable birth_year_num;
+117
+118         /* creating age groups using conditional formatting*/
+119        	length AgeGroup $ 5; *specifying length of variable;
+120        	if Age le 25 then AgeGroup = '0-25';
+121        	else if Age ge 26 and Age le 35 then AgeGroup = '26-35';
+122        	else if Age ge 36 and Age le 49 then AgeGroup = '36-49';
+123        	else if Age ge 50 then AgeGroup = '50+';
+124
+125         /* Create two new variables that represent the month and year */
+126            /* Extract date and time components from starttime */
+127            date_part_start = substr(starttime, 1, 10);
+128            time_part_start = substr(starttime, 12);
+129
+130            /* Extract date and time components from stoptime */
+131            date_part_stop = substr(stoptime, 1, 10);
+132            time_part_stop = substr(stoptime, 12);
+133
+134            /* Convert date component to SAS date value */
+135            sas_date_start = input(date_part_start, yymmdd10.);
+136            sas_date_stop = input(date_part_stop, yymmdd10.);
+137
+138            /* Extract month and year from SAS date values */
+139            Month_start = month(sas_date_start);
+140            Year_start = year(sas_date_start);
+141            Month_stop = month(sas_date_stop);
+142            Year_stop = year(sas_date_stop);
+143        run;
+NOTE: DATA WORK.JULY2014
+
+
+NOTE: There were 8 observations read from the data set CITYBIKE.CITYBIKE2014.
+      WHERE birth_year not = '\N';
+NOTE: The data set WORK.JULY2014 has 8 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+144
+145        /*listing first 5 observations of 2014 dataset*/
+146        title '2014 dataset';
+147        proc print data = July2014 (obs = 5);
+148        run;
+NOTE: PROC PRINT data=WORK.JULY2014
+
+NOTE: PROC PRINT completed: 5 observations printed, 20 variables
+149
+150        /*2015 dataset*/
+151        data July2015;
+152            set CityBike.citybike2015; /*calling 2015 data using library name*/
+153            where birth_year ne '\N' /*and gender ne '0'*/;*excluding \N values and unkown gender;
+154            birth_year_num = input(birth_year, 4.);*converting birth year to numeric;
+155
+156            /* Calculating age */
+157            if not missing(birth_year_num) then do;
+158                Age = year(today()) - birth_year_num;
+159            end;
+160            drop birth_year_num; *Dropping the variable birth_year_num;
+161
+162         /* creating age groups using conditional formatting*/
+163        	length AgeGroup $ 5; *specifying length of variable;
+164        	if Age le 25 then AgeGroup = '0-25';
+165        	else if Age ge 26 and Age le 35 then AgeGroup = '26-35';
+166        	else if Age ge 36 and Age le 49 then AgeGroup = '36-49';
+167        	else if Age ge 50 then AgeGroup = '50+';
+168
+169        	/* Create two new variables that represent the month and year */
+170        	/* Extract date and time components from starttime */
+171        	date_part_start = substr(starttime, 1, 10);
+172        	time_part_start = substr(starttime, 12);
+173
+174        	/* Extract date and time components from stoptime */
+175        	date_part_stop = substr(stoptime, 1, 10);
+176        	time_part_stop = substr(stoptime, 12);
+177
+178        	/* Extract month and year for starttime */
+179        	Month_start = input(scan(date_part_start, 1, '/'), 2.); *using scan because format is mm/dd/yyyy;
+180        	Year_start = input(scan(date_part_start, 3, '/'), 4.); *as opposed to mm-dd-yyyy like previous 2;
+181
+182        	/* Extract month and year for stoptime */
+183        	Month_stop = input(scan(date_part_stop, 1, '/'), 2.);
+184        	Year_stop = input(scan(date_part_stop, 3, '/'), 4.);
+185        run;
+NOTE: DATA WORK.JULY2015
+
+
+NOTE: There were 8 observations read from the data set CITYBIKE.CITYBIKE2015.
+      WHERE birth_year not = '\N';
+NOTE: The data set WORK.JULY2015 has 8 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+186
+187        /*listing first 5 observations for 2015 dataset*/
+188        title '2015 dataset';
+189        proc print data = July2015 (obs = 5);
+190        run;
+NOTE: PROC PRINT data=WORK.JULY2015
+
+NOTE: PROC PRINT completed: 5 observations printed, 18 variables
+191
+192        /*contents procedure*/
+193        title'2013 dataset';
+194        proc contents data = July2013;
+195        run;
+NOTE: PROC CONTENTS data=WORK.JULY2013
+
+196
+197        title'2014 dataset';
+198        proc contents data = July2014;
+199        run;
+NOTE: PROC CONTENTS data=WORK.JULY2014
+
+200
+201        title'2015 dataset';
+202        proc contents data = July2015;
+203        run;
+NOTE: PROC CONTENTS data=WORK.JULY2015
+
+204
+205        /*calculating means*/
+206        title 'Mean for July 2013';
+207        proc means data=July2013;
+208           var Age;
+209        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+210
+211        title 'Mean for July 2014';
+212        proc means data=July2014;
+213           var Age;
+214        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+215
+216        title 'Mean for July 2015';
+217        proc means data=July2015;
+218           var Age;
+219        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+220
+221        /*calculating frequences*/
+222        title 'Frequency for July 2013';
+223        proc freq data=July2013;
+224           table usertype gender AgeGroup;
+225        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+226
+227        title 'frequency for July 2014';
+228        proc freq data=July2014;
+229           table usertype gender AgeGroup;
+230        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+231
+232        title 'frequency for July 2015';
+233        proc freq data=July2015;
+234           table usertype gender AgeGroup;
+235        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+236
+237        /*sorting data by key identifiers*/
+238        /* Sorting July2013 */
+239        proc sort data=July2013;
+240            by usertype birth_year gender;
+241        run;
+NOTE: PROC SORT data=WORK.JULY2013
+
+NOTE: There were 8 observations read from the data set WORK.JULY2013.
+NOTE: The data set WORK.JULY2013 has 8 observations and 20 variables.
+NOTE: PROC SORT statement used.
+242
+243        /* Sorting July2014 */
+244        proc sort data=July2014;
+245            by usertype birth_year gender;
+246        run;
+NOTE: PROC SORT data=WORK.JULY2014
+
+NOTE: There were 8 observations read from the data set WORK.JULY2014.
+NOTE: The data set WORK.JULY2014 has 8 observations and 20 variables.
+NOTE: PROC SORT statement used.
+247
+248        /* Sorting July2015 */
+249        proc sort data=July2015;
+250            by usertype birth_year gender;
+251        run;
+NOTE: PROC SORT data=WORK.JULY2015
+
+NOTE: There were 8 observations read from the data set WORK.JULY2015.
+NOTE: The data set WORK.JULY2015 has 8 observations and 18 variables.
+NOTE: PROC SORT statement used.
+252
+253        /*Merging datasets by sorted IDs*/
+254        data merged_datasets /*keeping relevant variables for analysis*/
+255        	(keep=tripduration start_station_name end_station_name usertype
+256        			gender Age AgeGroup Year Start_End_Station trip_time);
+257            length start_station_name $ 35;
+258            length end_station_name $ 32;
+259            merge July2013 (in = data2013)
+260                  July2014 (in = data2014)
+261                  July2015 (in = data2015);
+262            by usertype birth_year gender;
+263
+264        /*creating new variable year to determine which year each observation belongs to*/
+265            if data2013 then Year = 2013;
+266            else if data2014 then Year = 2014;
+267            else if data2015 then Year = 2015;
+268        /*Exclude missing values*/
+269            if not missing(Year) and not missing(usertype)
+270               and not missing(birth_year) and not missing(gender);
+271
+272         /* Using CATS function to merge two variables & Create a new variable*/
+273            Start_End_Station = cats(start_station_name, ' - ', end_station_name);
+274
+275         /* Utilizing conditional logic to create a new variable based on trip duration*/
+276         /* Convert duration to minutes */
+277        	duration_minutes = tripduration / 60;
+278
+279         /* Create a new variable for trip duration based on conditional logic */
+280        	if duration_minutes < 5 then trip_time = "short trip";
+281        	else trip_time = "long trip";
+282        run;
+NOTE: DATA WORK.MERGED_DATASETS
+
+
+NOTE: There were 8 observations read from the data set WORK.JULY2013.
+NOTE: There were 8 observations read from the data set WORK.JULY2014.
+NOTE: There were 8 observations read from the data set WORK.JULY2015.
+NOTE: The data set WORK.MERGED_DATASETS has 24 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+283
+284        /*listing first 5 observations*/
+285        title 'Merged datasets';
+286        proc print data = merged_datasets (obs=5);
+287        run;
+NOTE: PROC PRINT data=WORK.MERGED_DATASETS
+
+NOTE: PROC PRINT completed: 5 observations printed, 10 variables
+288
+289        /*content ptocedures*/
+290        proc contents data = merged_datasets;
+291        run;
+NOTE: PROC CONTENTS data=WORK.MERGED_DATASETS
+
+292
+293        /*Summary for merged dataset*/
+294        /*calculating means*/
+295        title 'Summary Statistics';
+296        proc means data = merged_datasets
+297        	n min max mean maxdec=2;*number of values, minimum,maximum,mean;
+298        	class gender AgeGroup usertype;
+299        	var Age;
+300        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+301
+302        /*Creating multiple datasets*/
+303        /*Process to creating dataset for borough breakout*/
+304        /*I want to create a horizontal barchart for trips by number oof rides so that I can identify most trips*/
+305        /* Create a dataset with the count of rides for each combination of start and end station names */
+306        proc sql;
+307            create table TripsCount as
+308            select Year, start_station_name, end_station_name, count(*) as ride_count
+309            from merged_datasets
+310            group by Year, start_station_name, end_station_name;
+311        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TRIPSCOUNT created.
+NOTE: PROC SQL statement used.
+312
+313        /* Sort the dataset in descending order of ride_count for each year */
+314        proc sort data=TripsCount;
+315            by Year descending ride_count;
+316        run;
+NOTE: PROC SORT data=WORK.TRIPSCOUNT
+
+NOTE: There were 24 observations read from the data set WORK.TRIPSCOUNT.
+NOTE: The data set WORK.TRIPSCOUNT has 24 observations and 4 variables.
+NOTE: PROC SORT statement used.
+317
+318        /* Select the top 20 trips for each year */
+319        data Top20Trips;
+320            set TripsCount;
+321            by Year;
+322            /* Initialize counter variable to keep track of the top 20 trips */
+323            if first.Year then counter = 0;
+324            /* Increment the counter for each observation within the year */
+325            counter + 1;
+326            /* Select only the first 20 observations within each year */
+327            if counter <= 20;
+328        run;
+NOTE: DATA WORK.TOP20TRIPS
+
+
+NOTE: There were 24 observations read from the data set WORK.TRIPSCOUNT.
+NOTE: The data set WORK.TOP20TRIPS has 24 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+329
+330        proc print data = Top20Trips;
+331        run;
+NOTE: PROC PRINT data=WORK.TOP20TRIPS
+
+NOTE: PROC PRINT completed: 24 observations printed, 5 variables
+332
+333        /* Create horizontal bar chart using PROC GCHART */
+334        title "Top 20 Trips by Number of Rides for Each Year";
+335        proc gchart data=Top20Trips;
+336            hbar start_station_name / discrete sumvar=ride_count descending; /* Create horizontal bar chart in descending order */
+337            by Year; /* Separate bars by year */
+338            format ride_count comma12.; /* Format ride_count with commas for better readability */
+339            label ride_count = "Number of Rides" start_station_name = "Trip" Year = "Year"; /* Add labels */
+340        run;
+341
+342        /*converting start station names to boroughs based on barchart*/
+343        data stations_boroughs;
+NOTE: PROC GCHART data=WORK.TOP20TRIPS
+
+NOTE: ODS plot written: ./ods_output/gchart_hbar_by1.svg
+NOTE: ODS plot written: ./ods_output/gchart_hbar_by2.svg
+NOTE: ODS plot written: ./ods_output/gchart_hbar_by3.svg
+344            set Top20Trips;
+345            /* Using the SELECT statement to update station names to boroughs */
+346            select(start_station_name);/*upcase to ensure comparisons are case-insensitive*/
+347                when ('Pershing Square North', 'Greenwich St & N Moore St',
+348        			  'South End Ave & Liberty S', 'West Thames St',
+349        			  'Central Park S & 6 Ave', 'E 43 St & Vanderbilt Ave',
+350        			  'E 13 St & Avenue A', 'Avenue D & E 12 St','Little West St & 1 Pl',
+351                      'E 30 St & Park Ave S', '10 Ave & W 28 St', '11 Ave & W 27 St',
+352        			  'Carmine St & 6 Ave', 'Leonard St & Church St', 'Old Slip & Front St',
+353        			  'E 20 St & 2 Ave', 'Madison St & Clinton St', 'W 22 St & 10 ',
+354        			  'W Broadway & Spring St','Cherry St','E 17 St & Broadway',
+355        			  '1 Ave & E 44 St','W 45 St & 6 Ave',' E 16 St & 5 Ave',
+356        			  'W 17 St & 8 Ave', 'W 21 St & 6 Ave', 'W 26 St & 8 Ave',
+357        			  'Cliff St & Fulton St', 'MacDougal St & Prince St',
+358        			  'W 33 St & 7 Ave','Allen St & Hester St','11 Ave & W 59 St',
+359        			  'Bialystoker Pl & Delancey','Madison St & Montgomery S',
+360        			  'W 42 St & 8 Ave','E 20 St & Park ') borough = 'Manhattan';
+361                when ('Vesey Pl & River Terrace', 'Adelphi St & Myrtle Ave',
+362        			  'Broadway & E 14 St', 'Broadway & Battery Pl', 'Jay St & Tech P1',
+363        			  'Jay St & Tech Pl',
+364        			  'Lafayette St & Jersey St','St James Pl & Oliver St',
+365        			  'Concord St & Bridge St', 'Broadway & W 41 St',
+366        			  'S Portland Ave & Hanson P','E 7 St & Avenue A') borough = 'Brooklyn';
+367                otherwise borough = 'Brooklyn'; /*'otherwise' to handle unmatched station names */
+368            end;
+369        run;
+NOTE: DATA WORK.STATIONS_BOROUGHS
+
+
+NOTE: There were 24 observations read from the data set WORK.TOP20TRIPS.
+NOTE: The data set WORK.STATIONS_BOROUGHS has 24 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+370
+371        /*print observations for boroughs*/
+372        title 'station names to borough';
+373        proc print data = stations_boroughs;
+374        run;
+NOTE: PROC PRINT data=WORK.STATIONS_BOROUGHS
+
+NOTE: PROC PRINT completed: 24 observations printed, 6 variables
+375
+376        /*now I want to create vertical barcharts for the borrows to compare the bike utilization*/
+377        /* Create vertical bar chart using PROC GCHART */
+378        title "Borough Utilization of Citi Bike Program for Each Year";
+379        proc gchart data=stations_boroughs;
+380            vbar borough / discrete sumvar=ride_count; /* Create vertical bar chart */
+381            by Year; /* Separate bars by year */
+382            format ride_count comma12.; /* Format ride_count with commas for better readability */
+383            label borough = "Borough" ride_count = "Number of Rides" Year = "Year"; /* Add labels */
+384        run;
+385
+386        /*Now I want to add the boroughs to the merged datasets to do analysis with respective boroughs*/
+387        /* Sorting merging_datasets */
+388        proc sort data=merged_datasets;
+NOTE: PROC GCHART data=WORK.STATIONS_BOROUGHS
+
+NOTE: ODS plot written: ./ods_output/gchart_vbar_by1.svg
+NOTE: ODS plot written: ./ods_output/gchart_vbar_by2.svg
+NOTE: ODS plot written: ./ods_output/gchart_vbar_by3.svg
+389            by start_station_name end_station_name;
+390        run;
+NOTE: PROC SORT data=WORK.MERGED_DATASETS
+
+NOTE: There were 24 observations read from the data set WORK.MERGED_DATASETS.
+NOTE: The data set WORK.MERGED_DATASETS has 24 observations and 10 variables.
+NOTE: PROC SORT statement used.
+391
+392        /* Sorting stations_boroughs */
+393        proc sort data=stations_boroughs;
+394            by start_station_name end_station_name;
+395        run;
+NOTE: PROC SORT data=WORK.STATIONS_BOROUGHS
+
+NOTE: There were 24 observations read from the data set WORK.STATIONS_BOROUGHS.
+NOTE: The data set WORK.STATIONS_BOROUGHS has 24 observations and 6 variables.
+NOTE: PROC SORT statement used.
+396
+397        /* Adding stations_boroughs to merged_datasets by dropping start_station_name and end_station_name */
+398        data merged_datasets_with_boroughs;
+399            merge merged_datasets stations_boroughs;
+400            by start_station_name end_station_name;
+401        run;
+NOTE: DATA WORK.MERGED_DATASETS_WITH_BOROUGHS
+
+NOTE: MERGE statement has more than one data set with repeats of BY values.
+
+NOTE: There were 24 observations read from the data set WORK.MERGED_DATASETS.
+NOTE: There were 24 observations read from the data set WORK.STATIONS_BOROUGHS.
+NOTE: The data set WORK.MERGED_DATASETS_WITH_BOROUGHS has 24 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+402
+403        /*listing observations*/
+404        title 'merged_dataset_with_boroughs';
+405        proc print data = merged_datasets_with_boroughs;
+406        	where borough in ('Brooklyn', 'Manhattan'); /* Filter data for Brooklyn and Manhattan only */
+407        run;
+NOTE: PROC PRINT data=WORK.MERGED_DATASETS_WITH_BOROUGHS
+
+NOTE: PROC PRINT completed: 24 observations printed, 13 variables
+408
+409
+410        /*Now I want to create bar charts with the respective breakouts*/
+411        /*creating charts to vizualize utilization by each category*/
+412        /* Calculating counts and percentages for each category */
+413        proc summary data=merged_datasets_with_boroughs nway;
+414            var Year;
+415            class Year usertype gender AgeGroup borough;
+416            output out=summary_counts n=count;
+417        run;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.SUMMARY_COUNTS has 23 observations and 8 variables.
+NOTE: PROC SUMMARY statement used.
+418
+419        /* Calculate percentages for each category */
+420        data summary_percentages;
+421            set summary_counts;
+422            by Year;
+423            format percent percent8.2;
+424            retain Total;
+425            if first.Year then Total = count;
+426            percent = (count / Total) * 100;
+427        run;
+NOTE: DATA WORK.SUMMARY_PERCENTAGES
+
+
+NOTE: There were 23 observations read from the data set WORK.SUMMARY_COUNTS.
+NOTE: The data set WORK.SUMMARY_PERCENTAGES has 23 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+428
+429        /*Creating graphs: grouped bar charts */
+430        /*Plotting grouped bar charts with group year subgroup age group */
+431        title1 'Utilization of Citi Bike Program in Brooklyn and Manhattan';
+432        title2 'by Age Group and year';
+433        proc gchart data=summary_percentages;
+434            vbar borough / discrete sumvar=percent group = year subgroup=AgeGroup;
+435            where borough in ('Brooklyn', 'Manhattan'); /* Filter data for Brooklyn and Manhattan only */
+436            format percent percent8.2;
+437            label Year = "Year" AgeGroup = "Age Group";
+438        run;
+439
+440        /* Plotting grouped bar charts with subgroup gender subgroup agegroup group year */
+441        title1 'Utilization of Citi Bike Program in Brooklyn and Manhattan';
+442        title2 'by gender and year';
+443        proc gchart data=summary_percentages;
+NOTE: PROC GCHART data=WORK.SUMMARY_PERCENTAGES
+
+NOTE: ODS plot written: ./ods_output/gchart_vbar.svg
+444            vbar borough / discrete sumvar=percent group=Year subgroup=gender;
+445            where borough in ('Brooklyn', 'Manhattan'); /* Filter data for Brooklyn and Manhattan only */
+446            format percent percent8.2; /* Format percentage with two decimal places */
+447            label Year = "Year" gender = "Gender";
+448        run;
+449
+450        /* Plotting grouped bar charts with subgroup gender subgroup agegroup group year */
+451        title1 'Utilization of Citi Bike Program in Brooklyn and Manhattan';
+452        title2 'by user type and year';
+453        proc gchart data=summary_percentages;
+NOTE: PROC GCHART data=WORK.SUMMARY_PERCENTAGES
+
+NOTE: ODS plot written: ./ods_output/gchart_vbar.svg
+454            vbar borough / discrete sumvar=percent group=Year subgroup=usertype;
+455            where borough in ('Brooklyn', 'Manhattan'); /* Filter data for Brooklyn and Manhattan only */
+456            format percent percent8.2; /* Format percentage with two decimal places */
+457            label Year = "Year" usertype = "Subscription type";
+458        run;
+459
+460
+461        /*trying to create scatterplot*/
+462        /* Sort the merged_datasets_with_boroughs dataset by Year and borough in ascending order */
+463        proc sort data=merged_datasets_with_boroughs;
+NOTE: PROC GCHART data=WORK.SUMMARY_PERCENTAGES
+
+NOTE: ODS plot written: ./ods_output/gchart_vbar.svg
+464            by Year borough;
+465        run;
+NOTE: PROC SORT data=WORK.MERGED_DATASETS_WITH_BOROUGHS
+
+NOTE: There were 24 observations read from the data set WORK.MERGED_DATASETS_WITH_BOROUGHS.
+NOTE: The data set WORK.MERGED_DATASETS_WITH_BOROUGHS has 24 observations and 13 variables.
+NOTE: PROC SORT statement used.
+466
+467        /* Create scatter plot using PROC GPLOT */
+468        title "Ride Count by Year for Each Borough";
+469        proc gplot data=merged_datasets_with_boroughs;
+470            plot ride_count*Year = borough / overlay;
+471            symbol1 value=dot interpol=none; /* Set the symbol to a dot */
+472            axis1 label=("Year") offset=(3pct) minor=none;
+473            axis2 label=("Ride Count") offset=(3pct) minor=none;
+474            title2 "Borough";
+475        run;
+NOTE: PROC GPLOT data=WORK.MERGED_DATASETS_WITH_BOROUGHS
+
+NOTE: ODS plot written: ./ods_output/gplot_basic.svg

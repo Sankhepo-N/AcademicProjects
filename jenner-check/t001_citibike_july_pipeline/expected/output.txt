@@ -1,0 +1,593 @@
+                                                      2013 dataset                 06:15 Monday, November 30, 2026     1
+
+
+
+Obs    starttime              stoptime               start_station_name          end_station_name            usertype
+
+ 1     2013-07-01 00:00:00    2013-07-01 00:10:34    Pershing Square North       E 43 St & Vanderbilt Ave    Subscriber
+ 2     2013-07-01 00:02:10    2013-07-01 00:21:17    Broadway & E 14 St          Jay St & Tech Pl            Subscriber
+ 3     2013-07-01 00:05:44    2013-07-01 00:10:24    W 42 St & 8 Ave             W 33 St & 7 Ave             Subscriber
+ 4     2013-07-01 00:11:30    2013-07-01 00:18:25    Lafayette St & Jersey St    Broadway & Battery Pl       Subscriber
+ 5     2013-07-01 00:15:00    2013-07-01 00:46:00    Cherry St                   Allen St & Hester St        Subscriber
+
+                                                                         time_                     time_        sas_
+       birth_                                      Age       date_       part_       date_         part_       date_
+Obs     year     tripduration    gender    Age    Group    part_start    start       part_stop     stop        start
+
+ 1      1968          634           2       52    50+      2013-07-01    00:00:00    2013-07-01    00:10:34    19540
+ 2      1989         1147           1       31    26-35    2013-07-01    00:02:10    2013-07-01    00:21:17    19540
+ 3      1953          280           1       67    50+      2013-07-01    00:05:44    2013-07-01    00:10:24    19540
+ 4      1975          415           1       45    36-49    2013-07-01    00:11:30    2013-07-01    00:18:25    19540
+ 5      1991         1860           2       29    26-35    2013-07-01    00:15:00    2013-07-01    00:46:00    19540
+
+        sas_
+       date_    Month_    Year_    Month_    Year_
+Obs     stop     start    start     stop      stop
+
+ 1     19540       7       2013       7       2013
+ 2     19540       7       2013       7       2013
+ 3     19540       7       2013       7       2013
+ 4     19540       7       2013       7       2013
+ 5     19540       7       2013       7       2013
+
+
+                                                      2014 dataset                 06:15 Monday, November 30, 2026     2
+
+
+
+Obs    starttime              stoptime               start_station_name          end_station_name            usertype
+
+ 1     2014-07-01 00:00:20    2014-07-01 00:09:20    Pershing Square North       E 43 St & Vanderbilt Ave    Subscriber
+ 2     2014-07-01 00:03:10    2014-07-01 00:20:00    Broadway & E 14 St          Jay St & Tech Pl            Subscriber
+ 3     2014-07-01 00:06:44    2014-07-01 00:11:04    W 42 St & 8 Ave             W 33 St & 7 Ave             Subscriber
+ 4     2014-07-01 00:12:30    2014-07-01 00:19:00    Lafayette St & Jersey St    Broadway & Battery Pl       Subscriber
+ 5     2014-07-01 00:16:00    2014-07-01 00:41:00    Cherry St                   Allen St & Hester St        Subscriber
+
+                                                                         time_                     time_        sas_
+       birth_                                      Age       date_       part_       date_         part_       date_
+Obs     year     tripduration    gender    Age    Group    part_start    start       part_stop     stop        start
+
+ 1      1979          540           1       41    36-49    2014-07-01    00:00:20    2014-07-01    00:09:20    19905
+ 2      1986         1010           2       34    26-35    2014-07-01    00:03:10    2014-07-01    00:20:00    19905
+ 3      1950          260           1       70    50+      2014-07-01    00:06:44    2014-07-01    00:11:04    19905
+ 4      1972          390           1       48    36-49    2014-07-01    00:12:30    2014-07-01    00:19:00    19905
+ 5      1993         1500           2       27    26-35    2014-07-01    00:16:00    2014-07-01    00:41:00    19905
+
+        sas_
+       date_    Month_    Year_    Month_    Year_
+Obs     stop     start    start     stop      stop
+
+ 1     19905       7       2014       7       2014
+ 2     19905       7       2014       7       2014
+ 3     19905       7       2014       7       2014
+ 4     19905       7       2014       7       2014
+ 5     19905       7       2014       7       2014
+
+
+                                                      2015 dataset                 06:15 Monday, November 30, 2026     3
+
+
+                                                                                                               birth_
+Obs    starttime        stoptime         start_station_name          end_station_name            usertype       year
+
+ 1     7/1/2015 0:00    7/1/2015 0:09    Pershing Square North       E 43 St & Vanderbilt Ave    Subscriber     1980
+ 2     7/1/2015 0:03    7/1/2015 0:21    Broadway & E 14 St          Jay St & Tech Pl            Subscriber     1987
+ 3     7/1/2015 0:06    7/1/2015 0:10    W 42 St & 8 Ave             W 33 St & 7 Ave             Subscriber     1951
+ 4     7/1/2015 0:12    7/1/2015 0:18    Lafayette St & Jersey St    Broadway & Battery Pl       Subscriber     1973
+ 5     7/1/2015 0:16    7/1/2015 0:43    Cherry St                   Allen St & Hester St        Subscriber     1992
+
+                                                               time_                  time_
+                                         Age       date_       part_    date_         part_    Month_    Year_    Month_
+Obs    tripduration    gender    Age    Group    part_start    start    part_stop     stop      start    start     stop
+
+ 1          580           1       40    36-49    7/1/2015 0     00      7/1/2015 0     09         7       2015       7
+ 2         1100           2       33    26-35    7/1/2015 0     03      7/1/2015 0     21         7       2015       7
+ 3          240           1       69    50+      7/1/2015 0     06      7/1/2015 0     10         7       2015       7
+ 4          360           1       47    36-49    7/1/2015 0     12      7/1/2015 0     18         7       2015       7
+ 5         1620           2       28    26-35    7/1/2015 0     16      7/1/2015 0     43         7       2015       7
+
+
+       Year_
+Obs     stop
+
+ 1      2015
+ 2      2015
+ 3      2015
+ 4      2015
+ 5      2015
+
+
+                                                      2013 dataset                 06:15 Monday, November 30, 2026     4
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.JULY2013          Observations          8
+                          Member Type          DATA                   Variables             20
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 06:15:53    Deleted Observations  0
+                          Last Modified        11/30/2026 06:15:53    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_b37f1f99dab94baebd1f11c92a738031/work/7ff936ef-fdc4-4a82-afdd-78539113f4bf/july2013.parquet
+Inode Number       908742
+Access Permission  rw-r--r--
+File Size (bytes)  14620
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable              Type    Len
+
+                                         9    Age                   Num       8
+                                        10    AgeGroup              Char      5
+                                         6    birth_year            Char      4
+                                        11    date_part_start       Char     19
+                                        13    date_part_stop        Char     19
+                                         4    end_station_name      Char     32
+                                         8    gender                Num       8
+                                        17    Month_start           Num       8
+                                        19    Month_stop            Num       8
+                                        15    sas_date_start        Num       8
+                                        16    sas_date_stop         Num       8
+                                         1    starttime             Char     19
+                                         3    start_station_name    Char     35
+                                         2    stoptime              Char     19
+                                        12    time_part_start       Char     19
+                                        14    time_part_stop        Char     19
+                                         7    tripduration          Num       8
+                                         5    usertype              Char     10
+                                        18    Year_start            Num       8
+                                        20    Year_stop             Num       8
+
+
+                                                      2014 dataset                 06:15 Monday, November 30, 2026     5
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.JULY2014          Observations          8
+                          Member Type          DATA                   Variables             20
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 06:15:53    Deleted Observations  0
+                          Last Modified        11/30/2026 06:15:53    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_b37f1f99dab94baebd1f11c92a738031/work/7ff936ef-fdc4-4a82-afdd-78539113f4bf/july2014.parquet
+Inode Number       908748
+Access Permission  rw-r--r--
+File Size (bytes)  14620
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable              Type    Len
+
+                                         9    Age                   Num       8
+                                        10    AgeGroup              Char      5
+                                         6    birth_year            Char      4
+                                        11    date_part_start       Char     19
+                                        13    date_part_stop        Char     19
+                                         4    end_station_name      Char     32
+                                         8    gender                Num       8
+                                        17    Month_start           Num       8
+                                        19    Month_stop            Num       8
+                                        15    sas_date_start        Num       8
+                                        16    sas_date_stop         Num       8
+                                         1    starttime             Char     19
+                                         3    start_station_name    Char     35
+                                         2    stoptime              Char     19
+                                        12    time_part_start       Char     19
+                                        14    time_part_stop        Char     19
+                                         7    tripduration          Num       8
+                                         5    usertype              Char     10
+                                        18    Year_start            Num       8
+                                        20    Year_stop             Num       8
+
+
+                                                      2015 dataset                 06:15 Monday, November 30, 2026     6
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.JULY2015          Observations          8
+                          Member Type          DATA                   Variables             18
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 06:15:53    Deleted Observations  0
+                          Last Modified        11/30/2026 06:15:53    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_b37f1f99dab94baebd1f11c92a738031/work/7ff936ef-fdc4-4a82-afdd-78539113f4bf/july2015.parquet
+Inode Number       908750
+Access Permission  rw-r--r--
+File Size (bytes)  13261
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable              Type    Len
+
+                                         9    Age                   Num       8
+                                        10    AgeGroup              Char      5
+                                         6    birth_year            Char      4
+                                        11    date_part_start       Char     16
+                                        13    date_part_stop        Char     16
+                                         4    end_station_name      Char     32
+                                         8    gender                Num       8
+                                        15    Month_start           Num       8
+                                        17    Month_stop            Num       8
+                                         1    starttime             Char     16
+                                         3    start_station_name    Char     35
+                                         2    stoptime              Char     16
+                                        12    time_part_start       Char     16
+                                        14    time_part_stop        Char     16
+                                         7    tripduration          Num       8
+                                         5    usertype              Char     10
+                                        16    Year_start            Num       8
+                                        18    Year_stop             Num       8
+
+
+                                                   Mean for July 2013              06:15 Monday, November 30, 2026     7
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : Age
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           8      43.5000000      15.1280251      26.0000000      67.0000000
+                           -----------------------------------------------------------------
+
+
+                                                   Mean for July 2014              06:15 Monday, November 30, 2026     8
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : Age
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           8      42.2500000      15.7003185      24.0000000      70.0000000
+                           -----------------------------------------------------------------
+
+
+                                                   Mean for July 2015              06:15 Monday, November 30, 2026     9
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : Age
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           8      42.0000000      15.4087174      25.0000000      69.0000000
+                           -----------------------------------------------------------------
+
+
+                                                Frequency for July 2013            06:15 Monday, November 30, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                          usertype      Frequency    Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Subscriber            8    100.00            8       100.00
+
+                                                                Cumulative    Cumulative
+                            gender    Frequency    Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            1                 5     62.50            5        62.50
+                            2                 3     37.50            8       100.00
+
+                                                                 Cumulative    Cumulative
+                           AgeGroup    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           26-35               3     37.50            3        37.50
+                           36-49               2     25.00            5        62.50
+                           50+                 3     37.50            8       100.00
+
+                                                frequency for July 2014            06:15 Monday, November 30, 2026    11
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                          usertype      Frequency    Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Subscriber            8    100.00            8       100.00
+
+                                                                Cumulative    Cumulative
+                            gender    Frequency    Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            1                 5     62.50            5        62.50
+                            2                 3     37.50            8       100.00
+
+                                                                 Cumulative    Cumulative
+                           AgeGroup    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           0-25                1     12.50            1        12.50
+                           26-35               2     25.00            3        37.50
+                           36-49               3     37.50            6        75.00
+                           50+                 2     25.00            8       100.00
+
+                                                frequency for July 2015            06:15 Monday, November 30, 2026    12
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                          usertype      Frequency    Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Subscriber            8    100.00            8       100.00
+
+                                                                Cumulative    Cumulative
+                            gender    Frequency    Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            1                 5     62.50            5        62.50
+                            2                 3     37.50            8       100.00
+
+                                                                 Cumulative    Cumulative
+                           AgeGroup    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           0-25                1     12.50            1        12.50
+                           26-35               3     37.50            4        50.00
+                           36-49               2     25.00            6        75.00
+                           50+                 2     25.00            8       100.00
+
+                                                    Merged datasets                06:15 Monday, November 30, 2026    13
+
+          start_                                                                                         Age
+   Obs    station_name        end_station_name           usertype      tripduration    gender    Age    Group    Year
+
+    1     W 42 St & 8 Ave     W 33 St & 7 Ave            Subscriber         260           1       70     50+     2014
+    2     W 42 St & 8 Ave     W 33 St & 7 Ave            Subscriber         240           1       69     50+     2015
+    3     W 42 St & 8 Ave     W 33 St & 7 Ave            Subscriber         280           1       67     50+     2013
+    4     Jay St & Tech Pl    Adelphi St & Myrtle Ave    Subscriber        1320           2       60     50+     2013
+    5     Jay St & Tech Pl    Adelphi St & Myrtle Ave    Subscriber        1250           2       59     50+     2015
+
+
+   Obs    Start_End_Station                           trip_time
+
+    1     W 42 St & 8 Ave-W 33 St & 7 Ave             short trip
+    2     W 42 St & 8 Ave-W 33 St & 7 Ave             short trip
+    3     W 42 St & 8 Ave-W 33 St & 7 Ave             short trip
+    4     Jay St & Tech Pl-Adelphi St & Myrtle Ave    long trip
+    5     Jay St & Tech Pl-Adelphi St & Myrtle Ave    long trip
+
+
+                                                    Merged datasets                06:15 Monday, November 30, 2026    14
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.MERGED_DATASETS    Observations          24
+                         Member Type          DATA                    Variables             10
+                         Engine               PARQUET                 Indexes               0
+                         Created              11/30/2026 06:15:53     Deleted Observations  0
+                         Last Modified        11/30/2026 06:15:53     Compressed            NO
+                         Protection                                   Sorted                NO
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                                Engine/Host Dependent Information
+
+Filename           /tmp/work/r_b37f1f99dab94baebd1f11c92a738031/work/7ff936ef-fdc4-4a82-afdd-78539113f4bf/merged_datasets.parquet
+Inode Number       908757
+Access Permission  rw-r--r--
+File Size (bytes)  8067
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable              Type    Len
+
+                                         6    Age                   Num       8
+                                         7    AgeGroup              Char      5
+                                         2    end_station_name      Char     32
+                                         5    gender                Num       8
+                                         9    Start_End_Station     Char    200
+                                         1    start_station_name    Char     35
+                                         4    tripduration          Num       8
+                                        10    trip_time             Char     10
+                                         3    usertype              Char     10
+                                         8    Year                  Num       8
+
+
+                                                   Summary Statistics              06:15 Monday, November 30, 2026    15
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : Age
+
+                                                      N
+                gender    AgeGroup    usertype      Obs     N         Minimum         Maximum            Mean
+          ---------------------------------------------------------------------------------------------------
+                     1    0-25        Subscriber      2     2           24.00           25.00           24.50
+
+                          26-35       Subscriber      3     3           26.00           35.00           30.67
+
+                          36-49       Subscriber      7     7           36.00           48.00           42.14
+
+                          50+         Subscriber      3     3           67.00           70.00           68.67
+
+                     2    26-35       Subscriber      5     5           27.00           34.00           30.20
+
+                          50+         Subscriber      4     4           52.00           60.00           57.25
+          ---------------------------------------------------------------------------------------------------
+
+
+                                                   Summary Statistics              06:15 Monday, November 30, 2026    16
+
+                                                                                       ride_
+                Obs    Year    start_station_name          end_station_name            count    counter
+
+                  1    2013    Broadway & E 14 St          Jay St & Tech Pl              1         1
+                  2    2013    Cherry St                   Allen St & Hester St          1         2
+                  3    2013    E 20 St & 2 Ave             E 17 St & Broadway            1         3
+                  4    2013    Jay St & Tech Pl            Adelphi St & Myrtle Ave       1         4
+                  5    2013    Lafayette St & Jersey St    Broadway & Battery Pl         1         5
+                  6    2013    Pershing Square North       E 43 St & Vanderbilt Ave      1         6
+                  7    2013    Pershing Square North       W 45 St & 6 Ave               1         7
+                  8    2013    W 42 St & 8 Ave             W 33 St & 7 Ave               1         8
+                  9    2014    Broadway & E 14 St          Jay St & Tech Pl              1         1
+                 10    2014    Cherry St                   Allen St & Hester St          1         2
+                 11    2014    E 20 St & 2 Ave             E 17 St & Broadway            1         3
+                 12    2014    Jay St & Tech Pl            Adelphi St & Myrtle Ave       1         4
+                 13    2014    Lafayette St & Jersey St    Broadway & Battery Pl         1         5
+                 14    2014    Pershing Square North       E 43 St & Vanderbilt Ave      1         6
+                 15    2014    Pershing Square North       W 45 St & 6 Ave               1         7
+                 16    2014    W 42 St & 8 Ave             W 33 St & 7 Ave               1         8
+                 17    2015    Broadway & E 14 St          Jay St & Tech Pl              1         1
+                 18    2015    Cherry St                   Allen St & Hester St          1         2
+                 19    2015    E 20 St & 2 Ave             E 17 St & Broadway            1         3
+                 20    2015    Jay St & Tech Pl            Adelphi St & Myrtle Ave       1         4
+                 21    2015    Lafayette St & Jersey St    Broadway & Battery Pl         1         5
+                 22    2015    Pershing Square North       E 43 St & Vanderbilt Ave      1         6
+                 23    2015    Pershing Square North       W 45 St & 6 Ave               1         7
+                 24    2015    W 42 St & 8 Ave             W 33 St & 7 Ave               1         8
+
+
+                                                station names to borough           06:15 Monday, November 30, 2026    17
+
+                                                                                 ride_
+          Obs    Year    start_station_name          end_station_name            count    counter    borough
+
+            1    2013    Broadway & E 14 St          Jay St & Tech Pl              1         1       Brooklyn
+            2    2013    Cherry St                   Allen St & Hester St          1         2       Manhattan
+            3    2013    E 20 St & 2 Ave             E 17 St & Broadway            1         3       Manhattan
+            4    2013    Jay St & Tech Pl            Adelphi St & Myrtle Ave       1         4       Brooklyn
+            5    2013    Lafayette St & Jersey St    Broadway & Battery Pl         1         5       Brooklyn
+            6    2013    Pershing Square North       E 43 St & Vanderbilt Ave      1         6       Manhattan
+            7    2013    Pershing Square North       W 45 St & 6 Ave               1         7       Manhattan
+            8    2013    W 42 St & 8 Ave             W 33 St & 7 Ave               1         8       Manhattan
+            9    2014    Broadway & E 14 St          Jay St & Tech Pl              1         1       Brooklyn
+           10    2014    Cherry St                   Allen St & Hester St          1         2       Manhattan
+           11    2014    E 20 St & 2 Ave             E 17 St & Broadway            1         3       Manhattan
+           12    2014    Jay St & Tech Pl            Adelphi St & Myrtle Ave       1         4       Brooklyn
+           13    2014    Lafayette St & Jersey St    Broadway & Battery Pl         1         5       Brooklyn
+           14    2014    Pershing Square North       E 43 St & Vanderbilt Ave      1         6       Manhattan
+           15    2014    Pershing Square North       W 45 St & 6 Ave               1         7       Manhattan
+           16    2014    W 42 St & 8 Ave             W 33 St & 7 Ave               1         8       Manhattan
+           17    2015    Broadway & E 14 St          Jay St & Tech Pl              1         1       Brooklyn
+           18    2015    Cherry St                   Allen St & Hester St          1         2       Manhattan
+           19    2015    E 20 St & 2 Ave             E 17 St & Broadway            1         3       Manhattan
+           20    2015    Jay St & Tech Pl            Adelphi St & Myrtle Ave       1         4       Brooklyn
+           21    2015    Lafayette St & Jersey St    Broadway & Battery Pl         1         5       Brooklyn
+           22    2015    Pershing Square North       E 43 St & Vanderbilt Ave      1         6       Manhattan
+           23    2015    Pershing Square North       W 45 St & 6 Ave               1         7       Manhattan
+           24    2015    W 42 St & 8 Ave             W 33 St & 7 Ave               1         8       Manhattan
+
+
+                                              merged_dataset_with_boroughs         06:15 Monday, November 30, 2026    18
+
+                                                                                                                 Age
+  Obs    start_station_name          end_station_name            usertype      tripduration    gender    Age    Group
+
+    1    Broadway & E 14 St          Jay St & Tech Pl            Subscriber        1010           2       34    26-35
+    2    Broadway & E 14 St          Jay St & Tech Pl            Subscriber        1100           2       33    26-35
+    3    Broadway & E 14 St          Jay St & Tech Pl            Subscriber        1147           1       31    26-35
+    4    Cherry St                   Allen St & Hester St        Subscriber        1860           2       29    26-35
+    5    Cherry St                   Allen St & Hester St        Subscriber        1620           2       28    26-35
+    6    Cherry St                   Allen St & Hester St        Subscriber        1500           2       27    26-35
+    7    E 20 St & 2 Ave             E 17 St & Broadway          Subscriber         302           1       38    36-49
+    8    E 20 St & 2 Ave             E 17 St & Broadway          Subscriber         330           1       36    36-49
+    9    E 20 St & 2 Ave             E 17 St & Broadway          Subscriber         300           1       35    26-35
+   10    Jay St & Tech Pl            Adelphi St & Myrtle Ave     Subscriber        1320           2       60    50+
+   11    Jay St & Tech Pl            Adelphi St & Myrtle Ave     Subscriber        1250           2       59    50+
+   12    Jay St & Tech Pl            Adelphi St & Myrtle Ave     Subscriber        1210           2       58    50+
+   13    Lafayette St & Jersey St    Broadway & Battery Pl       Subscriber         390           1       48    36-49
+   14    Lafayette St & Jersey St    Broadway & Battery Pl       Subscriber         360           1       47    36-49
+   15    Lafayette St & Jersey St    Broadway & Battery Pl       Subscriber         415           1       45    36-49
+   16    Pershing Square North       E 43 St & Vanderbilt Ave    Subscriber         634           2       52    50+
+   17    Pershing Square North       E 43 St & Vanderbilt Ave    Subscriber         540           1       41    36-49
+   18    Pershing Square North       E 43 St & Vanderbilt Ave    Subscriber         580           1       40    36-49
+   19    Pershing Square North       W 45 St & 6 Ave             Subscriber         955           1       26    26-35
+   20    Pershing Square North       W 45 St & 6 Ave             Subscriber         900           1       25    0-25
+   21    Pershing Square North       W 45 St & 6 Ave             Subscriber         870           1       24    0-25
+   22    W 42 St & 8 Ave             W 33 St & 7 Ave             Subscriber         260           1       70    50+
+   23    W 42 St & 8 Ave             W 33 St & 7 Ave             Subscriber         240           1       69    50+
+   24    W 42 St & 8 Ave             W 33 St & 7 Ave             Subscriber         280           1       67    50+
+
+                                                                                 ride_
+  Obs    Year    Start_End_Station                                 trip_time     count    counter    borough
+
+    1    2013    Broadway & E 14 St-Jay St & Tech Pl               long trip       1         1       Brooklyn
+    2    2014    Broadway & E 14 St-Jay St & Tech Pl               long trip       1         1       Brooklyn
+    3    2015    Broadway & E 14 St-Jay St & Tech Pl               long trip       1         1       Brooklyn
+    4    2013    Cherry St-Allen St & Hester St                    long trip       1         2       Manhattan
+    5    2014    Cherry St-Allen St & Hester St                    long trip       1         2       Manhattan
+    6    2015    Cherry St-Allen St & Hester St                    long trip       1         2       Manhattan
+    7    2013    E 20 St & 2 Ave-E 17 St & Broadway                long trip       1         3       Manhattan
+    8    2014    E 20 St & 2 Ave-E 17 St & Broadway                long trip       1         3       Manhattan
+    9    2015    E 20 St & 2 Ave-E 17 St & Broadway                long trip       1         3       Manhattan
+   10    2013    Jay St & Tech Pl-Adelphi St & Myrtle Ave          long trip       1         4       Brooklyn
+   11    2014    Jay St & Tech Pl-Adelphi St & Myrtle Ave          long trip       1         4       Brooklyn
+   12    2015    Jay St & Tech Pl-Adelphi St & Myrtle Ave          long trip       1         4       Brooklyn
+   13    2013    Lafayette St & Jersey St-Broadway & Battery Pl    long trip       1         5       Brooklyn
+   14    2014    Lafayette St & Jersey St-Broadway & Battery Pl    long trip       1         5       Brooklyn
+   15    2015    Lafayette St & Jersey St-Broadway & Battery Pl    long trip       1         5       Brooklyn
+   16    2013    Pershing Square North-E 43 St & Vanderbilt Ave    long trip       1         6       Manhattan
+   17    2014    Pershing Square North-E 43 St & Vanderbilt Ave    long trip       1         6       Manhattan
+   18    2015    Pershing Square North-E 43 St & Vanderbilt Ave    long trip       1         6       Manhattan
+   19    2013    Pershing Square North-W 45 St & 6 Ave             long trip       1         7       Manhattan
+   20    2014    Pershing Square North-W 45 St & 6 Ave             long trip       1         7       Manhattan
+   21    2015    Pershing Square North-W 45 St & 6 Ave             long trip       1         7       Manhattan
+   22    2013    W 42 St & 8 Ave-W 33 St & 7 Ave                   short trip      1         8       Manhattan
+   23    2014    W 42 St & 8 Ave-W 33 St & 7 Ave                   short trip      1         8       Manhattan
+   24    2015    W 42 St & 8 Ave-W 33 St & 7 Ave                   short trip      1         8       Manhattan
+
+
+                                          Ride Count by Year for Each Borough      06:15 Monday, November 30, 2026    19
+                                                        Borough
+
+PROC GPLOT Output
+Data: WORK.MERGED_DATASETS_WITH_BOROUGHS
+
+Variables: start_station_name, end_station_name, usertype, tripduration, gender, Age, AgeGroup, Year, Start_End_Station, trip_time, ride_count, counter, borough
+
+start_station_name  end_station_name    usertype  tripduration      gender         Age    AgeGroup        Year  Start_End_Station   trip_time  ride_count     counter     borough
+------------------  ----------------  ----------  ------------  ----------  ----------  ----------  ----------  -----------------  ----------  ----------  ----------  ----------
+Broadway & E 14 St  Jay St & Tech Pl  Subscriber          1010           2          34       26-35        2013  Broadway & E 14 St-Jay St & Tech Pl   long trip           1           1    Brooklyn
+  Jay St & Tech Pl  Adelphi St & Myrtle Ave  Subscriber          1320           2          60         50+        2013  Jay St & Tech Pl-Adelphi St & Myrtle Ave   long trip           1           4    Brooklyn
+Lafayette St & Jersey St  Broadway & Battery Pl  Subscriber           390           1          48       36-49        2013  Lafayette St & Jersey St-Broadway & Battery Pl   long trip           1           5    Brooklyn
+         Cherry St  Allen St & Hester St  Subscriber          1860           2          29       26-35        2013  Cherry St-Allen St & Hester St   long trip           1           2   Manhattan
+   E 20 St & 2 Ave  E 17 St & Broadway  Subscriber           302           1          38       36-49        2013  E 20 St & 2 Ave-E 17 St & Broadway   long trip           1           3   Manhattan
+Pershing Square North  E 43 St & Vanderbilt Ave  Subscriber           634           2          52         50+        2013  Pershing Square North-E 43 St & Vanderbilt Ave   long trip           1           6   Manhattan
+Pershing Square North   W 45 St & 6 Ave  Subscriber           955           1          26       26-35        2013  Pershing Square North-W 45 St & 6 Ave   long trip           1           7   Manhattan
+   W 42 St & 8 Ave   W 33 St & 7 Ave  Subscriber           260           1          70         50+        2013  W 42 St & 8 Ave-W 33 St & 7 Ave  short trip           1           8   Manhattan
+Broadway & E 14 St  Jay St & Tech Pl  Subscriber          1100           2          33       26-35        2014  Broadway & E 14 St-Jay St & Tech Pl   long trip           1           1    Brooklyn
+  Jay St & Tech Pl  Adelphi St & Myrtle Ave  Subscriber          1250           2          59         50+        2014  Jay St & Tech Pl-Adelphi St & Myrtle Ave   long trip           1           4    Brooklyn
+Lafayette St & Jersey St  Broadway & Battery Pl  Subscriber           360           1          47       36-49        2014  Lafayette St & Jersey St-Broadway & Battery Pl   long trip           1           5    Brooklyn
+         Cherry St  Allen St & Hester St  Subscriber          1620           2          28       26-35        2014  Cherry St-Allen St & Hester St   long trip           1           2   Manhattan
+   E 20 St & 2 Ave  E 17 St & Broadway  Subscriber           330           1          36       36-49        2014  E 20 St & 2 Ave-E 17 St & Broadway   long trip           1           3   Manhattan
+Pershing Square North  E 43 St & Vanderbilt Ave  Subscriber           540           1          41       36-49        2014  Pershing Square North-E 43 St & Vanderbilt Ave   long trip           1           6   Manhattan
+Pershing Square North   W 45 St & 6 Ave  Subscriber           900           1          25        0-25        2014  Pershing Square North-W 45 St & 6 Ave   long trip           1           7   Manhattan
+   W 42 St & 8 Ave   W 33 St & 7 Ave  Subscriber           240           1          69         50+        2014  W 42 St & 8 Ave-W 33 St & 7 Ave  short trip           1           8   Manhattan
+Broadway & E 14 St  Jay St & Tech Pl  Subscriber          1147           1          31       26-35        2015  Broadway & E 14 St-Jay St & Tech Pl   long trip           1           1    Brooklyn
+  Jay St & Tech Pl  Adelphi St & Myrtle Ave  Subscriber          1210           2          58         50+        2015  Jay St & Tech Pl-Adelphi St & Myrtle Ave   long trip           1           4    Brooklyn
+Lafayette St & Jersey St  Broadway & Battery Pl  Subscriber           415           1          45       36-49        2015  Lafayette St & Jersey St-Broadway & Battery Pl   long trip           1           5    Brooklyn
+         Cherry St  Allen St & Hester St  Subscriber          1500           2          27       26-35        2015  Cherry St-Allen St & Hester St   long trip           1           2   Manhattan
+   E 20 St & 2 Ave  E 17 St & Broadway  Subscriber           300           1          35       26-35        2015  E 20 St & 2 Ave-E 17 St & Broadway   long trip           1           3   Manhattan
+Pershing Square North  E 43 St & Vanderbilt Ave  Subscriber           580           1          40       36-49        2015  Pershing Square North-E 43 St & Vanderbilt Ave   long trip           1           6   Manhattan
+Pershing Square North   W 45 St & 6 Ave  Subscriber           870           1          24        0-25        2015  Pershing Square North-W 45 St & 6 Ave   long trip           1           7   Manhattan
+   W 42 St & 8 Ave   W 33 St & 7 Ave  Subscriber           280           1          67         50+        2015  W 42 St & 8 Ave-W 33 St & 7 Ave  short trip           1           8   Manhattan
+
+tripduration: N=24, Min=240, Max=1860, Mean=807.2083, Sum=19373
+gender: N=24, Min=1, Max=2, Mean=1.3750, Sum=33
+Age: N=24, Min=24, Max=70, Mean=42.5833, Sum=1022
+Year: N=24, Min=2013, Max=2015, Mean=2014.0000, Sum=48336
+ride_count: N=24, Min=1, Max=1, Mean=1.0000, Sum=24
+counter: N=24, Min=1, Max=8, Mean=4.5000, Sum=108
